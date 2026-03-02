@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+:root {
+  --main-bg: #0a0b10;
+  --accent: #00c896; /* اللون الأخضر من صورتك */
+  --glass-bg: rgba(10, 11, 16, 0.85);
+}
+
+/* ستايل الـ Navbar عند السكرول */
+.navbar.scrolled {
+  background: var(--glass-bg);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  padding: 15px 8%; /* بيصغر شوية لما تعمل سكرول */
+}

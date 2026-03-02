@@ -1,0 +1,180 @@
+#connect {
+  background-color: rgb(2 6 23); /* اللون الأساسي لموقعك */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  padding: 100px 20px; /* مساحة كافية فوق وتحت عشان ميبقاش في بياض */
+  position: relative;
+}
+
+/* إضافة توهج خلفية بسيط (اختياري بس بيدي شكل فخم) */
+#connect::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 196, 106, 0.1);
+  filter: blur(150px);
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 50px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  max-width: 550px;
+  width: 100%;
+  text-align: center;
+  transition: var(--transition, 0.4s);
+}
+
+.form-container:hover {
+  border-color: rgba(0, 196, 106, 0.3);
+  transform: translateY(-5px);
+}
+
+.form-container h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #fff, #9ca3af);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.form-container p {
+  color: #9ca3af;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+/* تنسيق الحقول */
+.contact-form .input-group {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 12px 0;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+/* التأثير الأخضر عند الكتابة */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00c46a;
+}
+
+.contact-form label {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: #6b7280;
+  pointer-events: none;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-form input:focus + label,
+.contact-form input:valid + label,
+.contact-form textarea:focus + label,
+.contact-form textarea:valid + label {
+  top: -20px;
+  font-size: 0.85rem;
+  color: #00c46a;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* زرار الإرسال المودرن */
+.form-btn {
+  background: #00c46a;
+  color: #000;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.form-btn:hover {
+  background: #00e07a;
+  box-shadow: 0 0 25px rgba(0, 196, 106, 0.4);
+  transform: scale(1.01);
+}
+
+/* السوشيال والـ CV */
+.my-social {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.my-social .cv {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.my-social .cv:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+.social-icons {
+  display: flex;
+  gap: 25px;
+}
+
+.social-icons fa-icon {
+  font-size: 1.6rem;
+  color: #9ca3af;
+  transition: 0.3s;
+}
+
+.social-icons fa-icon:hover {
+  color: #00c46a;
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 30px 20px;
+    border: none;
+    background: transparent;
+  }
+  .form-container h2 {
+    font-size: 2.2rem;
+  }
+}

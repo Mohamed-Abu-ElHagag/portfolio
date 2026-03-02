@@ -1,0 +1,136 @@
+#home {
+  background-color: rgb(2 6 23);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 80px 0; /* مساحة للـ Navbar */
+}
+/* إضافة توهج خلفية بسيط (اختياري بس بيدي شكل فخم) */
+#home::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 196, 106, 0.1);
+  filter: blur(150px);
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+/* الاسم مع التوهج */
+#home h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: bold;
+  color: #e0e0e0;
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+
+#home h1::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 140%; height: 140%;
+  background-image: linear-gradient(to left, #ec4899, #a855f7, #3b82f6);
+  filter: blur(65px);
+  z-index: -1;
+  opacity: 0.5;
+}
+/* ستايل الوظيفة */
+.title-job {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.title-job h4 {
+  color: #00C46A;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  margin: 0;
+}
+
+.title-job .line {
+  width: 60px;
+  height: 1px;
+  background-color: #00C46A;
+}
+
+#home .hero-desc {
+  color: #9ca3af;
+  font-size: 1.1rem;
+  max-width: 580px;
+  margin-bottom: 30px;
+}
+
+/* الأزرار */
+.skills-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.skills-btns button {
+  color: #e0e0e0;
+  background: rgba(26, 31, 43, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.myWork-contact-btns button {
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-right: 15px;
+  border: none;
+  transition: 0.3s;
+}
+
+.work-btn { background: #00C46A; color: #000; }
+.contact-btn { background: #21262d; color: #fff; }
+
+/* الصورة (The Professional Frame) */
+.personal-fram {
+  position: relative;
+  width: min(350px, 85vw);
+  height: min(350px, 85vw);
+  margin: 40px auto;
+}
+
+.personal-fram img {
+  width: 75%; height: 75%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 5;
+  border: 10px solid rgb(2 6 23); /* فريم حماية للصورة */
+}
+
+.rotating-border {
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #00ff88;
+  border-bottom-color: #3b82f6;
+  animation: spin 4s linear infinite;
+}
+
+/* --- الموبايل --- */
+@media (max-width: 991px) {
+  #home { text-align: center; }
+  .title-job { justify-content: center; }
+  #home .hero-desc { margin-left: auto; margin-right: auto; }
+  .skills-btns, .myWork-contact-btns { justify-content: center; }
+  .myWork-contact-btns button { margin: 5px; }
+  .image-content { order: -1; } /* الصورة تطلع فوق الكلام في الموبايل */
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

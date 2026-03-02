@@ -1,0 +1,39 @@
+<section id="projects" class="py-5">
+  <div class="container">
+    <div class="section-title text-center">
+      <h4 class="sub-title text-green">My Works</h4>
+      <h2 class="main-title text-white">Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="row g-4 mt-5">
+      @for (item of projectList; track item._id) {
+      <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="project-card">
+          <div class="project-img">
+            <img [src]="item.img" [alt]="item.name">
+            
+            <div class="project-overlay">
+              <div class="project-links">
+                <a [href]="item.liveLink" target="_blank" title="Live Preview">
+                  <i class="fas fa-link"></i>
+                </a>
+                <a [href]="item.githubLink" target="_blank" title="GitHub Repo">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.tech }}</p>
+          </div>
+        </div>
+      </div>
+      } @empty {
+        <div class="text-center text-muted">
+          <p>No projects found yet.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

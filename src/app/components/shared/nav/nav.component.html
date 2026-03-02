@@ -1,0 +1,25 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="logo">M.Hagag<span>.</span></div>
+
+  <div class="menu-toggle" (click)="toggleMenu()">
+    <span [class.open]="isMenuOpen"></span>
+    <span [class.open]="isMenuOpen"></span>
+    <span [class.open]="isMenuOpen"></span>
+  </div>
+
+  <ul class=" nav-links" [class.active]="isMenuOpen">
+    <li><a routerLink="/user/home" routerLinkActive="active" (click)="closeMenu()">Home</a></li>
+    <li><a routerLink="/user/about" routerLinkActive="active" (click)="closeMenu()">About</a></li>
+    <li><a routerLink="/user/skill" routerLinkActive="active" (click)="closeMenu()">Skills</a></li>
+    <li><a routerLink="/user/project" routerLinkActive="active" (click)="closeMenu()">Projects</a></li>
+    <li><a routerLink="/user/connect" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+    
+    <li class="mobile-only">
+      <a routerLink="/user/connect" class="hire-me" (click)="closeMenu()">Hire Me</a>
+    </li>
+  </ul>
+
+  <div class="nav-btn desktop-only">
+    <a routerLink="/user/connect" class="hire-me">Hire Me</a>
+  </div>
+</nav>

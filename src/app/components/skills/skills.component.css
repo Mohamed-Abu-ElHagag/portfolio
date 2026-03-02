@@ -1,0 +1,73 @@
+#skills {
+ padding: 180px 0;
+  background-color: rgb(2 6 23);
+  color: #fff;
+  overflow: hidden;
+  min-height: 100vh;
+}
+/* إضافة توهج خلفية بسيط (اختياري بس بيدي شكل فخم) */
+#skills::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 196, 106, 0.1);
+  filter: blur(150px);
+  border-radius: 50%;
+  top: 10%;
+  left: 10%;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.skill-item:hover {
+  background: rgba(0, 196, 106, 0.05); /* توهج بلونك الأساسي */
+  border-color: #00C46A;
+  transform: translateY(-5px);
+}
+
+.icon-box {
+  font-size: 2.5rem;
+  color: #00C46A;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.skill-item:hover .icon-box {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(0, 196, 106, 0.5));
+}
+
+.skill-item span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* التنسيق للعنوان */
+.main-title span {
+  color: #00C46A;
+}
+
+/* --- Responsive --- */
+@media (max-width: 576px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr); /* تظهر اتنين جنب بعض في الموبايل الصغير */
+    gap: 15px;
+  }
+}

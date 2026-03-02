@@ -1,0 +1,51 @@
+.form-card {
+  background: rgba(0, 0, 0, 0.775);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.text-green { color: #00C46A; }
+
+.custom-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.custom-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #00C46A;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 196, 106, 0.2);
+}
+
+.btn-submit-custom {
+  background: #00C46A;
+  color: #000;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 12px;
+  transition: 0.3s;
+  border: none;
+}
+
+.btn-submit-custom:hover:not(:disabled) {
+  background: #00e07a;
+  box-shadow: 0 0 20px rgba(0, 196, 106, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-submit-custom:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.text-danger-custom {
+  color: #ff4d4d;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: block;
+}

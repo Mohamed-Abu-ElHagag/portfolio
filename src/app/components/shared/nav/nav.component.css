@@ -1,0 +1,200 @@
+/* --- الأساسيات --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* غيرتها لـ center بدل baseline لضبط العناصر */
+  padding: 15px 8%;
+  background: rgba(10, 11, 16, 0.493); /* تقليل الشفافية لزيادة الوضوح */
+  backdrop-filter: blur(15px);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 2000; /* رفع الـ z-index */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.3s ease;
+}
+
+/* حالة الـ Scrolled */
+.navbar.scrolled {
+  background: rgba(10, 11, 16, 0.493);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  z-index: 2100; /* عشان يفضل فوق القائمة في الموبايل */
+}
+
+.logo span {
+  color: #00c46a;
+}
+
+/* --- الروابط (Desktop) --- */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  transition: 0.3s;
+  font-weight: 500;
+  position: relative;
+}
+
+/* إضافة خط تحت الرابط عند الـ Hover */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #00c46a;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  width: 100%;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #fff;
+}
+/* --- زرار Hire Me --- */
+.hire-me {
+  padding: 10px 28px;
+  background: transparent;
+  border: 1.5px solid #00c46a;
+  color: #00c46a;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+}
+
+.hire-me:hover {
+  background: #00c46a;
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 196, 106, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --- زرار الهامبرجر (Mobile) --- */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+  z-index: 2100;
+  padding: 5px;
+}
+
+.menu-toggle span {
+  width: 28px;
+  height: 2px;
+  background: #fff;
+  transition: 0.3s ease-in-out;
+  border-radius: 2px;
+}
+
+/* --- Responsive Media Query --- */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 100%; /* خليتها كاملة العرض لراحة المستخدم */
+    background: rgba(10, 11, 16, 0.775); /* تقليل الشفافية لزيادة الوضوح */
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    z-index: 2050;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li a {
+    font-size: 1.5rem; /* تكبير الخط في الموبايل */
+  }
+
+  /* تحويل زرار Hire Me ليكون داخل القائمة في الموبايل */
+  .nav-btn {
+    display: none;
+  }
+}
+
+/* --- أنيميشن الأيقونة (Toggle Animation) --- */
+.menu-toggle span.open:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle span.open:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.menu-toggle span.open:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* بشكل افتراضي نخفي نسخة الموبايل */
+.mobile-only {
+  display: none;
+}
+
+/* الميديا كويري */
+@media (max-width: 992px) {
+  /* نخفي نسخة الديسكتوب */
+  .desktop-only {
+    display: none;
+  }
+
+  /* نظهر نسخة الموبايل جوه الـ UL */
+  .mobile-only {
+    display: block;
+    margin-top: 20px; /* مسافة بسيطة عن الروابط */
+  }
+
+  .nav-links {
+    /* ... التنسيقات القديمة زي ما هي ... */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hire-me {
+    /* نكبر الزرار شوية في الموبايل عشان يكون أسهل في الضغط */
+    padding: 12px 40px;
+    font-size: 1.1rem;
+  }
+}
+
+/* في الشاشات الكبيرة نتأكد إن نسخة الديسكتوب ظاهرة */
+@media (min-width: 993px) {
+  .desktop-only {
+    display: block;
+  }
+}

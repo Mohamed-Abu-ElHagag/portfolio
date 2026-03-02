@@ -1,0 +1,94 @@
+.footer {
+  background: #0a0b10;
+  color: #fff;
+  padding: 60px 8% 20px; /* مساحة واسعة فوق وللجوانب */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+/* اللوجو والوصف */
+.footer-logo h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.footer-logo h2 span {
+  color: #00C46A;
+}
+
+.footer-logo p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  max-width: 300px;
+}
+
+/* السوشيال ميديا */
+.footer-socials {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+}
+
+.footer-socials li a {
+  color: #fff;
+  font-size: 1.4rem;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.footer-socials li a:hover {
+  background: #00C46A;
+  color: #000;
+  border-color: #00C46A;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 196, 106, 0.3);
+}
+
+/* الجزء السفلي (Copyright) */
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* --- Responsive للموبايل --- */
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 5% 20px;
+    text-align: center; /* سنترة كل حاجة في الموبايل */
+  }
+
+  .footer-content {
+    flex-direction: column; /* العناصر تحت بعض */
+    gap: 30px;
+  }
+
+  .footer-logo p {
+    margin: 0 auto; /* سنترة الفقرة */
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+}

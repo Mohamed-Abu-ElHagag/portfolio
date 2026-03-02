@@ -1,0 +1,105 @@
+#projects {
+ padding: 180px 0 !important;
+  background-color: rgb(2 6 23);
+  color: #fff;
+  overflow: hidden;
+  min-height: 100vh;
+  margin: 0 !important;
+}
+#projects::before {
+  content: "" !important;
+  position: absolute !important;
+  width: 300px !important;
+  height: 300px !important;
+  background: rgba(0, 196, 106, 0.1) !important;
+  filter: blur(150px) !important;
+  border-radius: 50% !important;
+  top: 10% !important;
+  left: 10% !important;
+}
+.main-title span {
+  color: #00C46A;
+}
+.project-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.4s;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: #00C46A;
+  box-shadow: 0 10px 30px rgba(0, 196, 106, 0.1);
+}
+
+.project-img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.project-card:hover .project-img img {
+  transform: scale(1.1);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 196, 106, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-links a {
+  width: 45px;
+  height: 45px;
+  background: #fff;
+  color: #000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 8px;
+  font-size: 1.2rem;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  background: #000;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.project-info {
+  padding: 20px;
+}
+
+.project-info h3 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.project-info p {
+  color: #00C46A;
+  font-size: 0.9rem;
+  margin: 0;
+}
